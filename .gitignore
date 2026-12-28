@@ -1,0 +1,69 @@
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+
+# --- Kredensial / rahasia (JANGAN pernah ke GitHub) ---
+tools/drive_token.json
+tools/client_secret.json
+*_token.json
+*client_secret*.json
+
+# --- Log runtime ---
+*.log
+*.err
+monitor_serial.log
+monitor_serial.err
+
+# --- Draft screenshot (bukti final hanya ui_*.png) ---
+black_*.png
+final_*.png
+wsn_web_*.png
+
+# --- Catatan kerja internal (bukan bagian repo) ---
+kerjaan-besok-*.md
+tools/uas_wsn.db
+
+# --- Rekaman serial (mentah, besar, regenerable) ---
+wsn_log_*.csv
+wsn_export_*.csv
+data/wsn_log_*.csv
+tools/_raw_*.bin
+
+# --- Database journal / backup (bukan bagian release) ---
+*.db-journal
+*.db-wal
+data/*backup*.db
+data/*backup*.csv
+data/uas_wsn_rekaman_*.zip
+
+# --- Script bantu sementara (diawali garis bawah) ---
+_*.py
+_*.ps1
+_*.out
+_*.err
+_*.txt
+!_docx_shapes.py
+
+# --- Artefak debug / audit ---
+dokumen/_pg*.png
+dokumen/audit_out.txt
+dokumen/_audit_*.txt
+dokumen/convert.log
+dokumen/__pycache__/
+
+# --- Node (hanya untuk tool verifikasi UI, bukan bagian project) ---
+node_modules/
+package-lock.json
+
+# --- Artefak build Arduino (regenerable, besar) ---
+**/build/
+*.bin
+*.elf
+*.map
+
+# --- Editor / OS ---
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini

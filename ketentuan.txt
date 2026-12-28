@@ -1,0 +1,29 @@
+Assalamualaikum wr. wb. Selamat pagi teman-teman kelas Jaringan Sensor Nirkabel.
+
+Kita sudah mempelajari arsitektur node, sistem operasi, medium access control (MAC), dan routing pada WSN. Dari materi yg sudah didapat, kelompok yg sdh dibuat dapat mengimplementikan: *Penerapan Jaringan Multi-hop pada WSN.*
+
+*Ketentuan*
+1. Bangun WSN *multi-hop*: data dari node sumber dikirim ke sink melalui minimal satu node perantara (minimal 3 node).
+2. Pilih *satu fokus penerapan*, boleh di:
+   - Arsitektur node
+   - Sistem operasi
+   - Routing
+   - Medium akses (MAC)
+3. WSN dijalankan di *lingkungan tanpa internet* (tanpa router, Wi-Fi, maupun cloud). Komunikasi antar-node memakai ESP-NOW atau teknologi nirkabel lain yang kalian pilih.
+4. Data yang dikirim *berbeban kecil* (misalnya suhu, cahaya, atau status sederhana dengan ukuran paket kecil).
+5. Kalian harus bisa menjelaskan mengapa memilih fokus tersebut dan bagaimana fokus itu diterapkan pada jaringan multi-hop kalian.
+
+Materi pertemuan sebelumnya dan praktikum Tantangan Energi (ESP-NOW) bisa menjadi acuan.
+
+*Judul (pengganti absensi), Kamis 17 Desember 2026*
+Pada kelas hari Kamis, 17 Desember 2026, setiap kelompok mengumpulkan *1 lembar kertas hasil cetak* yang berisi:
+- Judul project
+- Ilustrasi pemilihan judul (misalnya sketsa topologi multi-hop dan fokus yang kalian pilih)
+- Keterangan kelompok (nama dan NIM anggota)
+
+Lembar ini berfungsi sebagai *pengganti absensi* pada hari tersebut.
+
+*Demo*
+Demo dilaksanakan pada *Kamis, 24 Desember 2026 pukul 12.30 di kelas*. Siapkan alat sampai data berhasil sampai ke sink melalui node perantara. Berikan link google drive yang dapat diakses dosen untuk memberikan data yang berhasil direkam (ada database)
+
+Terima kasih, selamat mengerjakan. Wassalamualaikum wr. wb.

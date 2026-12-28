@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Lembar Judul UAS — WSN Multi-hop Void Handling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0f1b33;
+    --navy:#12264f;
+    --blue:#1d5fd6;
+    --teal:#0e9f9a;
+    --green:#17945c;
+    --amber:#e8820c;
+    --red:#d93a3a;
+    --violet:#6d43d6;
+    --paper:#ffffff;
+    --line:#dce4f2;
+    --soft:#f2f6fd;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  @page{size:A4 portrait;margin:0;}
+  html,body{background:#e8ecf4;}
+  body{font-family:'Inter','Segoe UI',sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .page{
+    width:210mm;height:297mm;margin:0 auto;background:var(--paper);
+    padding:10mm 12mm 8mm;position:relative;overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+
+  /* ===== KOP ===== */
+  .kop{display:flex;justify-content:space-between;align-items:center;
+       border-bottom:3px solid var(--navy);padding-bottom:3.5mm;}
+  .kop-left{display:flex;align-items:center;gap:4mm;}
+  .logo-img{height:14mm;width:auto;object-fit:contain;display:block;}
+  .kop-univ{font-family:'Sora',sans-serif;font-weight:800;font-size:10.5pt;
+            letter-spacing:.06em;color:var(--navy);line-height:1.25;}
+  .kop-sub{font-size:7.6pt;color:#4a5b7c;font-weight:500;letter-spacing:.04em;margin-top:.6mm;}
+  .kop-right{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:1.8mm;}
+  .badge-mk{display:inline-block;background:var(--navy);color:#fff;font-family:'Sora',sans-serif;
+            font-weight:700;font-size:8pt;padding:1.8mm 4mm;border-radius:99px;letter-spacing:.05em;white-space:nowrap;}
+  .badge-tgl{display:inline-block;background:#fff;border:1.5px solid var(--amber);
+             color:var(--amber);font-weight:700;font-size:7.6pt;padding:1.5mm 4mm;border-radius:99px;white-space:nowrap;}
+
+  /* ===== IDENTITAS (atas judul) ===== */
+  .identitas{display:grid;grid-template-columns:1.75fr 1fr;gap:3mm;margin-top:4mm;align-items:stretch;}
+  .id-anggota{border:1.5px solid var(--line);border-radius:3.5mm;background:#fff;padding:2.6mm 4mm 2.8mm;}
+  .id-lbl{font-family:'Sora',sans-serif;font-weight:800;font-size:7.2pt;letter-spacing:.16em;
+          color:var(--blue);text-transform:uppercase;margin-bottom:2mm;
+          display:flex;align-items:center;gap:2.5mm;}
+  .id-lbl::after{content:"";flex:1;height:1.5px;background:linear-gradient(90deg,var(--line),transparent);}
+  .anggota-line{display:flex;flex-wrap:wrap;gap:1.6mm 6mm;}
+  .anggota-item{font-size:8.4pt;font-weight:600;color:#22304f;line-height:1.4;white-space:nowrap;}
+  .anggota-item .no{color:var(--amber);font-weight:800;margin-right:1.2mm;font-size:7.6pt;}
+  .anggota-item .nim{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:7.3pt;
+                     color:var(--blue);margin-left:1.6mm;background:#e8f0ff;border-radius:99px;
+                     padding:.4mm 2.2mm;}
+  .id-dosen{border-radius:3.5mm;padding:3mm 4.5mm;color:#fff;
+            background:linear-gradient(135deg,var(--navy),#1d3f7d);
+            display:flex;flex-direction:column;justify-content:center;}
+  .id-dosen .lbl{font-family:'Sora',sans-serif;font-size:6.6pt;letter-spacing:.18em;
+                 text-transform:uppercase;color:#9fc0ff;font-weight:700;}
+  .id-dosen .nm{font-family:'Sora',sans-serif;font-weight:700;font-size:9.4pt;margin-top:1.2mm;line-height:1.3;}
+  .id-dosen .prodi{font-size:6.9pt;color:#c9d9f5;margin-top:1.5mm;line-height:1.45;}
+
+  /* ===== JUDUL ===== */
+  .judul-block{margin-top:4.5mm;text-align:center;}
+  .eyebrow{display:inline-block;font-family:'Sora',sans-serif;font-weight:700;font-size:7.4pt;
+           letter-spacing:.22em;color:var(--blue);text-transform:uppercase;margin-bottom:2.5mm;}
+  .eyebrow::before,.eyebrow::after{content:"◆";color:var(--amber);margin:0 2.5mm;font-size:6pt;vertical-align:1px;}
+  h1{font-family:'Sora',sans-serif;font-weight:800;font-size:15.8pt;line-height:1.3;
+     color:var(--navy);letter-spacing:-.01em;}
+  h1 .hi{color:var(--blue);}
+  h1 .hi2{color:var(--amber);}
+  .subjudul{margin-top:2.6mm;font-size:8.8pt;line-height:1.5;color:#33456b;font-weight:500;
+            text-align:justify;}
+  .subjudul b{color:var(--navy);}
+
+  /* ===== FIGURE WRAPPER ===== */
+  .fig{margin-top:4mm;border:1.5px solid var(--line);border-radius:3.5mm;
+       background:linear-gradient(180deg,#fbfdff,#f4f8ff);overflow:hidden;}
+  .fig-head{display:flex;align-items:center;gap:2.5mm;padding:2.2mm 4mm;
+            background:var(--navy);color:#fff;}
+  .fig-num{font-family:'Sora',sans-serif;font-weight:800;font-size:7.4pt;background:var(--amber);
+           color:#fff;border-radius:2mm;padding:.7mm 2.4mm;letter-spacing:.05em;}
+  .fig-title{font-family:'Sora',sans-serif;font-weight:600;font-size:8.6pt;letter-spacing:.03em;}
+  .fig-body{padding:3mm 4mm 4.5mm;}
+  .fig-cap{font-size:7.2pt;color:#54648a;text-align:center;padding:0 4mm 2.6mm;line-height:1.45;}
+  .fig-cap b{color:var(--navy);}
+
+  /* ===== FOKUS 3 KARTU ===== */
+  .fokus{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3mm;margin-top:4mm;}
+  .kard{border-radius:3.5mm;padding:3mm 3.5mm;border:1.5px solid var(--line);background:#fff;
+        position:relative;overflow:hidden;}
+  .kard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1.6mm;}
+  .kard .kt{font-family:'Sora',sans-serif;font-weight:700;font-size:8.2pt;margin-bottom:1.6mm;
+            display:flex;align-items:center;gap:1.8mm;}
+  .kard p{font-size:7.3pt;line-height:1.5;color:#33456b;}
+  .kard p b{color:var(--navy);}
+  .k1::before{background:var(--red);}   .k1 .kt{color:var(--red);}
+  .k2::before{background:var(--blue);}  .k2 .kt{color:var(--blue);}
+  .k3::before{background:var(--green);} .k3 .kt{color:var(--green);}
+  .pill{display:inline-block;font-size:6.6pt;font-weight:700;padding:.6mm 2.2mm;border-radius:99px;
+        margin-right:1.4mm;}
+  .pill.r{background:#fdeaea;color:var(--red);}
+  .pill.b{background:#e8f0ff;color:var(--blue);}
+  .pill.g{background:#e5f6ed;color:var(--green);}
+  .pill.a{background:#fff2df;color:var(--amber);}
+  .pill.v{background:#f0eaff;color:var(--violet);}
+
+  /* ===== ANGGOTA ===== */
+  .footer{margin-top:auto;padding-top:3.5mm;}
+  .anggota-wrap{display:grid;grid-template-columns:1.55fr 1fr;gap:3.5mm;align-items:stretch;}
+  .anggota{border:1.5px solid var(--line);border-radius:3.5mm;overflow:hidden;background:#fff;}
+  .anggota table{width:100%;border-collapse:collapse;}
+  .anggota th{background:var(--soft);font-family:'Sora',sans-serif;font-size:7.6pt;color:var(--navy);
+              text-align:left;padding:2mm 3.5mm;letter-spacing:.04em;border-bottom:1.5px solid var(--line);}
+  .anggota td{font-size:8.2pt;padding:1.85mm 3.5mm;border-bottom:1px solid #edf1f9;color:#22304f;}
+  .anggota tr:last-child td{border-bottom:none;}
+  .anggota td.nim{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:7.6pt;color:var(--blue);}
+  .anggota td.no{width:8mm;color:#8493b3;font-weight:700;font-size:7.6pt;}
+  .dosen{border-radius:3.5mm;padding:3.2mm 4mm;color:#fff;
+         background:linear-gradient(135deg,var(--navy),#1d3f7d);
+         display:flex;flex-direction:column;justify-content:center;}
+  .dosen .lbl{font-family:'Sora',sans-serif;font-size:6.8pt;letter-spacing:.18em;
+              text-transform:uppercase;color:#9fc0ff;font-weight:700;}
+  .dosen .nm{font-family:'Sora',sans-serif;font-weight:700;font-size:9.6pt;margin-top:1.4mm;line-height:1.3;}
+  .dosen .prodi{font-size:7pt;color:#c9d9f5;margin-top:1.8mm;line-height:1.5;}
+  .kop-kertas{margin-top:3mm;display:flex;justify-content:space-between;align-items:center;
+              font-size:6.6pt;color:#8493b3;letter-spacing:.05em;}
+  .kop-kertas .dot{width:1.4mm;height:1.4mm;border-radius:50%;background:var(--amber);
+                   display:inline-block;margin:0 1.6mm;vertical-align:middle;}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ================= KOP ================= -->
+  <header class="kop">
+    <div class="kop-left">
+      <img class="logo-img" src="file:///E:/wsn-praktikum/UAS/Logo_umm.png" alt="Logo UMM">
+      <div>
+        <div class="kop-univ">UNIVERSITAS MUHAMMADIYAH MALANG</div>
+        <div class="kop-sub">Fakultas Teknik · Program Studi Teknik Informatika</div>
+      </div>
+    </div>
+    <div class="kop-right">
+      <span class="badge-mk">JARINGAN SENSOR NIRKABEL</span>
+      <span class="badge-tgl">TUGAS UAS · 17 DESEMBER 2026</span>
+    </div>
+  </header>
+
+  <!-- ================= IDENTITAS ================= -->
+  <section class="identitas">
+    <div class="id-anggota">
+      <div class="id-lbl">Kelompok — Anggota</div>
+      <div class="anggota-line">
+        <span class="anggota-item"><span class="no">1</span>Jimmy Candra Prayoga<span class="nim">202310370311146</span></span>
+        <span class="anggota-item"><span class="no">2</span>Hadrian Rakha Khosyi Javier<span class="nim">202310370311483</span></span>
+        <span class="anggota-item"><span class="no">3</span>Bambang Adhi Nurbiyanto<span class="nim">202310370311484</span></span>
+      </div>
+    </div>
+    <div class="id-dosen">
+      <div class="lbl">Dosen Pengampu</div>
+      <div class="nm">Dr. Diah Risqiwati, S.T., M.T.</div>
+      <div class="prodi">Jaringan Sensor Nirkabel (WSN) · Gasal 2026/2027</div>
+    </div>
+  </section>
+
+  <!-- ================= JUDUL ================= -->
+  <section class="judul-block">
+    <span class="eyebrow">Lembar Judul Project</span>
+    <h1>PENANGANAN <span class="hi2">VOID</span> PADA ROUTING <span class="hi">MULTI-HOP</span> WSN<br>BERBASIS ESP-NOW: DUA MODE &amp; DETEKSI DUA LEVEL</h1>
+    <p class="subjudul">
+      <b>Ilustrasi pemilihan judul —</b> protokol gaya <b>GBR (Gradient-Based Routing)</b> meneruskan paket hanya ke
+      tetangga yang <i>lebih dekat ke sink</i>; ketika tidak ada, paket mentok (<b>void</b>). Project ini menguji
+      <b>solusi void di lapisan aplikasi</b> — tanpa hardware tambahan, ESP-NOW tetap — melalui
+      <b>deteksi void dua level</b> (node sumber &amp; relay) dan <b>pemulihan dua mode</b> (normal &amp; fallback).
+    </p>
+  </section>
+
+  <!-- ================= FIGURE 1: TOPOLOGI ================= -->
+  <figure class="fig">
+    <div class="fig-head"><span class="fig-num">GAMBAR 1</span><span class="fig-title">Topologi Multi-hop — Data dari Sumber melewati Node Perantara menuju Sink</span></div>
+    <div class="fig-body">
+      <svg viewBox="0 0 760 208" width="100%" style="display:block">
+        <defs>
+          <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+            <path d="M0,0 L9,4.5 L0,9 Z" fill="#1d5fd6"/>
+          </marker>
+          <marker id="arrG" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+            <path d="M0,0 L9,4.5 L0,9 Z" fill="#17945c"/>
+          </marker>
+          <marker id="arrO" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+            <path d="M0,0 L9,4.5 L0,9 Z" fill="#e8820c"/>
+          </marker>
+          <marker id="arrR" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+            <path d="M0,0 L9,4.5 L0,9 Z" fill="#d93a3a"/>
+          </marker>
+          <linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#eaf1ff"/><stop offset="1" stop-color="#d7e5ff"/>
+          </linearGradient>
+          <linearGradient id="gAmber" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff4e2"/><stop offset="1" stop-color="#ffe8c4"/>
+          </linearGradient>
+          <linearGradient id="gGreen" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e7f7ef"/><stop offset="1" stop-color="#d0f0e0"/>
+          </linearGradient>
+        </defs>
+
+        <!-- ===== gradient bar (atas) ===== -->
+        <g font-family="Inter,sans-serif">
+          <rect x="16" y="8" width="728" height="30" rx="8" fill="#f2f6fd" stroke="#dce4f2"/>
+          <text x="30" y="27" font-size="11" font-weight="700" fill="#12264f">GRADIENT (keterdekatkan ke sink):</text>
+          <text x="230" y="27" font-size="11" font-weight="700" fill="#d93a3a">Source ▲ tinggi</text>
+          <text x="334" y="27" font-size="11" fill="#54648a">→</text>
+          <text x="352" y="27" font-size="11" font-weight="700" fill="#e8820c">Relay ▼ sedang</text>
+          <text x="449" y="27" font-size="11" fill="#54648a">→</text>
+          <text x="467" y="27" font-size="11" font-weight="700" fill="#17945c">Sink = 0</text>
+          <text x="545" y="27" font-size="10" fill="#54648a">ESP-NOW · kanal 1 · tanpa internet</text>
+        </g>
+
+        <!-- ===== NODE 2 SOURCE ===== -->
+        <g font-family="Inter,sans-serif">
+          <rect x="16" y="62" width="200" height="96" rx="12" fill="url(#gBlue)" stroke="#1d5fd6" stroke-width="2"/>
+          <rect x="16" y="62" width="200" height="24" rx="12" fill="#1d5fd6"/>
+          <rect x="16" y="74" width="200" height="12" fill="#1d5fd6"/>
+          <text x="116" y="78.5" font-size="11" font-weight="800" fill="#fff" text-anchor="middle" font-family="Sora,sans-serif">NODE 2 · SOURCE</text>
+          <text x="116" y="104" font-size="16" font-weight="800" fill="#12264f" text-anchor="middle" font-family="Sora,sans-serif">Sumber Data</text>
+          <text x="116" y="123" font-size="10.5" fill="#33456b" text-anchor="middle">Sensor LDR → paket 17 byte / 10 dtk</text>
+          <text x="116" y="140" font-size="9.5" fill="#1d5fd6" text-anchor="middle" font-family="JetBrains Mono,monospace">MAC 6C:C8:40:93:EB:40</text>
+          <text x="116" y="173" font-size="9.5" font-weight="700" fill="#1d5fd6" text-anchor="middle">🔍 DETEKSI VOID LEVEL 1</text>
+          <text x="116" y="188" font-size="9" fill="#54648a" text-anchor="middle">scan beacon sebelum kirim</text>
+        </g>
+
+        <!-- panah hop1 -->
+        <g>
+          <path d="M222 110 L316 110" stroke="#1d5fd6" stroke-width="3.5" marker-end="url(#arr)"/>
+          <rect x="230" y="72" width="80" height="19" rx="9.5" fill="#1d5fd6"/>
+          <text x="270" y="85.5" font-size="10" font-weight="800" fill="#fff" text-anchor="middle" font-family="Sora,sans-serif">HOP 1 ▶</text>
+          <text x="270" y="130" font-size="9.5" fill="#54648a" text-anchor="middle" font-weight="600">forward via</text>
+          <text x="270" y="144" font-size="9.5" fill="#54648a" text-anchor="middle" font-weight="600">next-hop LAYAK</text>
+        </g>
+
+        <!-- ===== NODE 1 RELAY ===== -->
+        <g font-family="Inter,sans-serif">
+          <rect x="322" y="62" width="200" height="96" rx="12" fill="url(#gAmber)" stroke="#e8820c" stroke-width="2"/>
+          <rect x="322" y="62" width="200" height="24" rx="12" fill="#e8820c"/>
+          <rect x="322" y="74" width="200" height="12" fill="#e8820c"/>
+          <text x="422" y="78.5" font-size="11" font-weight="800" fill="#fff" text-anchor="middle" font-family="Sora,sans-serif">NODE 1 · RELAY</text>
+          <text x="422" y="104" font-size="16" font-weight="800" fill="#12264f" text-anchor="middle" font-family="Sora,sans-serif">Node Perantara</text>
+          <text x="422" y="123" font-size="10.5" fill="#33456b" text-anchor="middle">menerima → meneruskan ke sink</text>
+          <text x="422" y="140" font-size="9.5" fill="#c26a05" text-anchor="middle" font-family="JetBrains Mono,monospace">MAC 6C:C8:40:93:66:A0</text>
+          <text x="422" y="173" font-size="9.5" font-weight="700" fill="#e8820c" text-anchor="middle">🔍 DETEKSI VOID LEVEL 2</text>
+          <text x="422" y="188" font-size="9" fill="#54648a" text-anchor="middle">cache tetangga + beacon periodik</text>
+        </g>
+
+        <!-- panah hop2 -->
+        <g>
+          <path d="M528 110 L622 110" stroke="#17945c" stroke-width="3.5" marker-end="url(#arrG)"/>
+          <rect x="536" y="72" width="80" height="19" rx="9.5" fill="#17945c"/>
+          <text x="576" y="85.5" font-size="10" font-weight="800" fill="#fff" text-anchor="middle" font-family="Sora,sans-serif">HOP 2 ▶</text>
+          <text x="576" y="130" font-size="9.5" fill="#54648a" text-anchor="middle" font-weight="600">validasi +</text>
+          <text x="576" y="144" font-size="9.5" fill="#54648a" text-anchor="middle" font-weight="600">hitung PDR</text>
+        </g>
+
+        <!-- ===== SINK ===== -->
+        <g font-family="Inter,sans-serif">
+          <rect x="630" y="62" width="114" height="96" rx="12" fill="url(#gGreen)" stroke="#17945c" stroke-width="2"/>
+          <rect x="630" y="62" width="114" height="24" rx="12" fill="#17945c"/>
+          <rect x="630" y="74" width="114" height="12" fill="#17945c"/>
+          <text x="687" y="78.5" font-size="11" font-weight="800" fill="#fff" text-anchor="middle" font-family="Sora,sans-serif">SINK</text>
+          <text x="687" y="104" font-size="14.5" font-weight="800" fill="#12264f" text-anchor="middle" font-family="Sora,sans-serif">Gateway</text>
+          <text x="687" y="123" font-size="10" fill="#33456b" text-anchor="middle">terima &amp; catat</text>
+          <text x="687" y="140" font-size="8.6" fill="#17945c" text-anchor="middle" font-family="JetBrains Mono,monospace">EC:E3:34:BF:77:D8</text>
+          <text x="687" y="173" font-size="9.5" font-weight="700" fill="#17945c" text-anchor="middle">💾 DATABASE</text>
+          <text x="687" y="188" font-size="9" fill="#54648a" text-anchor="middle">CSV · SQLite · Drive</text>
+        </g>
+
+        <!-- panah sink ke PC (kecil, ke bawah kanan) -->
+        <g>
+          <path d="M687 158 L687 160" stroke="#17945c" stroke-width="2"/>
+        </g>
+
+        <!-- ===== legenda mode ===== -->
+      </svg>
+    </div>
+    <figcaption class="fig-cap"><b>Sketsa topologi multi-hop:</b> Node 2 (sumber) mengirim data ke sink <b>melalui Node 1 sebagai node perantara</b> — dua hop, tanpa router/Wi-Fi/internet, murni ESP-NOW. Tiap node menilai <b>kelayakan next-hop</b> (RSSI, gradient, energi, duplikat, hop) sebelum meneruskan paket.</figcaption>
+  </figure>
+
+  <!-- legenda mode (di LUAR figure box agar tidak terpotong) -->
+  <div style="display:flex;gap:5mm;justify-content:center;flex-wrap:wrap;margin-top:2mm;font-family:Inter,sans-serif">
+    <span style="font-size:9.5px;font-weight:700;color:#1d5fd6;border:1.4px dashed #1d5fd6;background:#e8f0ff;border-radius:99px;padding:2.5px 12px;">MODE NORMAL — kirim hanya ke next-hop layak penuh</span>
+    <span style="font-size:9.5px;font-weight:700;color:#c26a05;border:1.4px solid #e8820c;background:#fff4e2;border-radius:99px;padding:2.5px 12px;">DETEKSI VOID — level 1 di sumber · level 2 di relay</span>
+  </div>
+
+  <!-- ================= FIGURE 2: VOID + FALLBACK ================= -->
+  <figure class="fig" style="margin-top:4mm">
+    <div class="fig-head" style="background:#7a2f0f"><span class="fig-num">GAMBAR 2</span><span class="fig-title">Masalah Void &amp; Solusi Dua Mode — Deteksi Dua Level + Pemulihan Bertingkat</span></div>
+    <div class="fig-body">
+      <svg viewBox="0 0 760 172" width="100%" style="display:block">
+        <defs>
+          <marker id="arrR2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+            <path d="M0,0 L9,4.5 L0,9 Z" fill="#d93a3a"/>
+          </marker>
+          <marker id="arrB2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+            <path d="M0,0 L9,4.5 L0,9 Z" fill="#1d5fd6"/>
+          </marker>
+        </defs>
+
+        <g font-family="Inter,sans-serif">
+          <!-- panel KIRI: kondisi void -->
+          <rect x="16" y="8" width="352" height="156" rx="10" fill="#fdecec" stroke="#d93a3a" stroke-width="1.8"/>
+          <rect x="16" y="8" width="352" height="24" rx="10" fill="#d93a3a"/>
+          <rect x="16" y="20" width="352" height="12" fill="#d93a3a"/>
+          <text x="192" y="24.5" font-size="11" font-weight="800" fill="#fff" text-anchor="middle" font-family="Sora,sans-serif">⚠ KONDISI VOID (diuji dengan jarak / ambang RSSI)</text>
+
+          <!-- source jauh -->
+          <rect x="34" y="46" width="96" height="52" rx="8" fill="#fff" stroke="#d93a3a" stroke-width="1.6"/>
+          <text x="82" y="67" font-size="11" font-weight="800" fill="#d93a3a" text-anchor="middle" font-family="Sora,sans-serif">SOURCE</text>
+          <text x="82" y="84" font-size="9" fill="#54648a" text-anchor="middle">dijauhkan</text>
+
+          <!-- relay -->
+          <rect x="250" y="46" width="96" height="52" rx="8" fill="#fff" stroke="#e8820c" stroke-width="1.6"/>
+          <text x="298" y="67" font-size="11" font-weight="800" fill="#e8820c" text-anchor="middle" font-family="Sora,sans-serif">RELAY</text>
+          <text x="298" y="84" font-size="9" fill="#54648a" text-anchor="middle">next-hop awal</text>
+
+          <!-- link putus-putus merah -->
+          <path d="M134 72 L244 72" stroke="#d93a3a" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#arrR2)"/>
+          <rect x="140" y="40" width="98" height="19" rx="9.5" fill="#d93a3a"/>
+          <text x="189" y="53.5" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">RSSI &lt; −70 dBm</text>
+
+          <!-- bintang void -->
+          <g transform="translate(189,72)">
+            <circle r="15" fill="#fff" stroke="#d93a3a" stroke-width="2"/>
+            <text y="5.5" font-size="15" font-weight="800" fill="#d93a3a" text-anchor="middle" font-family="Sora,sans-serif">✕</text>
+          </g>
+          <text x="189" y="112" font-size="10.5" font-weight="800" fill="#d93a3a" text-anchor="middle" font-family="Sora,sans-serif">TIDAK ADA NEXT-HOP LAYAK</text>
+          <text x="189" y="128" font-size="9.5" fill="#33456b" text-anchor="middle">sinyal masih ada, tapi gagal syarat kelayakan</text>
+
+          <!-- syarat -->
+          <g font-size="8.6" fill="#7a2f0f">
+            <rect x="34" y="132" width="312" height="27" rx="6" fill="#fff" stroke="#f0b8b8"/>
+            <text x="190" y="143.5" text-anchor="middle" font-weight="700">Syarat: RSSI ≥ −70 dBm · lebih dekat ke sink · energi ≥ 3300 mV</text>
+            <text x="190" y="154.5" text-anchor="middle" font-weight="700">bukan duplikat (origin,seq) · hop &lt; 3</text>
+          </g>
+
+          <!-- panel KANAN: fallback -->
+          <rect x="392" y="8" width="352" height="156" rx="10" fill="#eaf1ff" stroke="#1d5fd6" stroke-width="1.8"/>
+          <rect x="392" y="8" width="352" height="24" rx="10" fill="#1d5fd6"/>
+          <rect x="392" y="20" width="352" height="12" fill="#1d5fd6"/>
+          <text x="568" y="24.5" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle" font-family="Sora,sans-serif">✔ MODE FALLBACK — PEMULIHAN BERTINGKAT (berurutan)</text>
+
+          <!-- langkah L1..L4 -->
+          <g>
+            <rect x="410" y="44" width="150" height="30" rx="7" fill="#fff" stroke="#1d5fd6" stroke-width="1.6"/>
+            <circle cx="427" cy="59" r="9" fill="#1d5fd6"/><text x="427" y="62.7" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">L1</text>
+            <text x="443" y="56" font-size="9.6" font-weight="800" fill="#12264f" font-family="Sora,sans-serif">Longgarkan ambang</text>
+            <text x="443" y="68" font-size="8.6" fill="#54648a">RSSI −70 → −75 → −80 dBm</text>
+
+            <rect x="576" y="44" width="150" height="30" rx="7" fill="#fff" stroke="#1d5fd6" stroke-width="1.6"/>
+            <circle cx="593" cy="59" r="9" fill="#6d43d6"/><text x="593" y="62.7" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">L2</text>
+            <text x="609" y="56" font-size="9.6" font-weight="800" fill="#12264f" font-family="Sora,sans-serif">Naikkan TX power</text>
+            <text x="609" y="68" font-size="8.6" fill="#54648a">wifi set max tx power</text>
+
+            <rect x="410" y="82" width="150" height="30" rx="7" fill="#fff" stroke="#1d5fd6" stroke-width="1.6"/>
+            <circle cx="427" cy="97" r="9" fill="#0e9f9a"/><text x="427" y="100.7" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">L3</text>
+            <text x="443" y="94" font-size="9.6" font-weight="800" fill="#12264f" font-family="Sora,sans-serif">Jalur alternatif</text>
+            <text x="443" y="106" font-size="8.6" fill="#54648a">kandidat lain / sink langsung</text>
+
+            <rect x="576" y="82" width="150" height="30" rx="7" fill="#fff" stroke="#1d5fd6" stroke-width="1.6"/>
+            <circle cx="593" cy="97" r="9" fill="#e8820c"/><text x="593" y="100.7" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">L4</text>
+            <text x="609" y="94" font-size="9.6" font-weight="800" fill="#12264f" font-family="Sora,sans-serif">Broadcast terbatas</text>
+            <text x="609" y="106" font-size="8.6" fill="#54648a">hop-limit, bukan flooding</text>
+          </g>
+
+          <!-- panah antar langkah -->
+          <path d="M562 59 L574 59" stroke="#54648a" stroke-width="2" marker-end="url(#arrB2)"/>
+          <path d="M651 76 L651 80" stroke="#54648a" stroke-width="2"/>
+          <path d="M576 97 L564 97" stroke="#54648a" stroke-width="2" marker-end="url(#arrB2)"/>
+          <path d="M485 76 L485 80" stroke="#54648a" stroke-width="2"/>
+
+          <!-- hasil -->
+          <rect x="410" y="122" width="316" height="34" rx="8" fill="#17945c"/>
+          <text x="568" y="137" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle" font-family="Sora,sans-serif">HASIL: paket tetap sampai ke sink — PDR terjaga</text>
+          <text x="568" y="151" font-size="8.8" fill="#c9f2de" text-anchor="middle">setiap langkah &amp; hasilnya tercatat di database (bukti fallback)</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption class="fig-cap"><b>Void didefinisikan sebagai "tidak ada next-hop yang layak"</b> (bukan sinyal hilang total) agar skenario <b>pasti terjadi</b> dan pemulihan <b>pasti terbukti</b>. Deteksi berjalan <b>dua level</b> — di node sumber (scan sebelum kirim) dan di relay (cache tetangga) — pemulihan memakai <b>dua mode</b>: normal (GBR greedy) saat lancar, fallback (perluasan pencarian) saat void.</figcaption>
+  </figure>
+
+  <!-- ================= 3 KARTU FOKUS ================= -->
+  <section class="fokus">
+    <div class="kard k1">
+      <div class="kt">🔴 MASALAH</div>
+      <p><b>GBR greedy lemah terhadap void.</b> Keputusan forwarding hanya bertanya “ada tetangga lebih dekat ke sink?” — jika tidak ada, paket mentok &amp; hilang. <span class="pill r">local minimum</span><span class="pill r">paket hilang</span></p>
+    </div>
+    <div class="kard k2">
+      <div class="kt">🔵 SOLUSI (fokus routing)</div>
+      <p><b>Pemulihan void di lapisan aplikasi</b> — murni logika firmware, tanpa hardware tambahan: deteksi 2 level + mode fallback dengan 4 langkah perluasan pencarian. <span class="pill b">2 mode</span><span class="pill v">2 level</span><span class="pill a">tanpa hardware</span></p>
+    </div>
+    <div class="kard k3">
+      <div class="kt">🟢 BUKTI PENGUJIAN</div>
+      <p><b>Uji kondisi normal vs void</b> (kontrol jarak/ambang RSSI) + uji kontrol relay-matikan → PDR, latensi, &amp; log fallback terekam di <b>database</b>. <span class="pill g">normal</span><span class="pill g">void</span><span class="pill g">kontrol</span></p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER STRIP ================= -->
+  <footer class="footer">
+    <div class="kop-kertas">
+      <span>Lembar Judul Project — Pengganti Absensi Kamis, 17 Desember 2026</span>
+      <span><span class="dot"></span>Demo: Kamis, 24 Desember 2026 · 12.30 di kelas<span class="dot"></span></span>
+      <span>ESP-NOW · 3 Node · Multi-hop</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
